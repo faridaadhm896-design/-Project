@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجرنا الإلكتروني | تسوق بسهولة</title>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+</head>
+<body>
+    <!-- شريط الترحيب العلوي -->
+    <div id="welcomeBanner" class="welcome-banner">
+        <div class="welcome-banner-content">
+            <span class="welcome-banner-text">أهلاً وسهلاً بك في متجرنا! جاهز للتسوق؟</span>
+            <button id="closeWelcomeBanner" class="welcome-banner-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>متجرنا الإلكتروني</h1>
+            </div>
+            
+            <div class="nav-search">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                </div>
+            </div>
+            
+            <div class="nav-controls">
+                <!-- زر تسجيل الدخول -->
+                <div class="auth-container">
+                    <button id="authButton" class="auth-toggle" aria-label="تسجيل الدخول">
+                        <i class="fas fa-user"></i>
+                        <span id="authStatus" class="auth-status">تسجيل الدخول</span>
+                    </button>
+                    
+                    <!-- قائمة المستخدم (تظهر عند تسجيل الدخول) -->
+                    <div id="userDropdown" class="user-dropdown">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="user-details">
+                                <span id="userName" class="user-name">زائر</span>
+                                <span id="userEmail" class="user-email">ليس لديك حساب</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="profileLink">
+                            <i class="fas fa-user-edit"></i> الملف الشخصي
+                        </a>
+                        <a href="#" class="dropdown-item" id="ordersLink">
+                            <i class="fas fa-shopping-bag"></i> طلباتي
+                        </a>
+                        <a href="#" class="dropdown-item" id="wishlistLink">
+                            <i class="fas fa-heart"></i> المفضلة
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout" id="logoutLink">
+                            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- باقي الأزرار -->
+                <button id="themeToggle" class="theme-toggle" aria-label="تبديل الثيم">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="cart-icon-container">
+                    <button id="cartToggle" class="cart-toggle" aria-label="عرض السلة">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- سلة التسوق الجانبية -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> سلة التسوق</h2>
+            <button id="closeCart" class="close-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div id="cartItems" class="cart-items">
+            <!-- تظهر عناصر السلة هنا -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>سلة التسوق فارغة</p>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn" disabled>
+                <i class="fas fa-credit-card"></i> اتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2><i class="fas fa-user-circle"></i> تسجيل الدخول / إنشاء حساب</h2>
+                <button id="closeAuthModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="auth-modal-body">
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm" class="auth-form active">
+                    <h3>تسجيل الدخول</h3>
+                    
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> البريد الإلكتروني
+                        </label>
+                        <input type="email" id="loginEmail" placeholder="example@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> كلمة المرور
+                        </label>
+                        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+                        <div class="password-toggle">
+                            <i class="fas fa-eye" id="toggleLoginPassword"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>تذكرني</span>
+                        </label>
+                        <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                    
+                    <div class="auth-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <button type="button" class="auth-social-btn google-btn">
+                        <i class="fab fa-google"></i> تسجيل الدخول بـ Google
+                    </button>
+                    
+                    <p class="auth-switch">
+                        ليس لديك حساب؟ 
+                        <a href="#" id="switchToRegister">سجل الآن</a>
+                    </p>
+                </form>
+                
+                <!-- نموذج إنشاء حساب -->
+                <form id="registerForm" class="auth-form">
+                    <h3>إنشاء حساب جديد</h3>
+                    
+                    <div class="form-group">
+                        <label for="registerName">
+                            <i class="fas fa-user"></i> الاسم الكامل
+                        </label>
+                        <input type="text" id="registerName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            <i class="fas fa-envelope"></i> البريد الإلكتروني
+                        </label>
+                        <input type="email" id="registerEmail" placeholder="example@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            <i class="fas fa-lock"></i> كلمة المرور
+                        </label>
+                        <input type="password" id="registerPassword" placeholder="كلمة مرور قوية (8 أحرف على الأقل)" required>
+                        <div class="password-toggle">
+                            <i class="fas fa-eye" id="toggleRegisterPassword"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">
+                            <i class="fas fa-lock"></i> تأكيد كلمة المرور
+                        </label>
+                        <input type="password" id="registerConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                        <div class="password-toggle">
+                            <i class="fas fa-eye" id="toggleConfirmPassword"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>أوافق على <a href="#" class="terms-link">الشروط والأحكام</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn">
+                        <i class="fas fa-user-plus"></i> إنشاء حساب
+                    </button>
+                    
+                    <div class="auth-divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <button type="button" class="auth-social-btn google-btn">
+                        <i class="fab fa-google"></i> التسجيل بـ Google
+                    </button>
+                    
+                    <p class="auth-switch">
+                        لديك حساب بالفعل؟ 
+                        <a href="#" id="switchToLogin">تسجيل الدخول</a>
+                    </p>
+                </form>
+            </div>
+            
+            <div class="auth-modal-footer">
+                <p>بالتسجيل أنت توافق على <a href="#">سياسة الخصوصية</a> و <a href="#">الشروط والأحكام</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الغطاء للنافذة -->
+    <div id="authOverlay" class="auth-overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container main-container">
+        <!-- قسم التحكم (بحث، تصفية، ترتيب) -->
+        <section class="controls-section">
+            <div class="controls-grid">
+                <!-- التصفية حسب الفئة -->
+                <div class="filter-group">
+                    <label for="categoryFilter"><i class="fas fa-filter"></i> تصفية حسب الفئة:</label>
+                    <select id="categoryFilter">
+                        <option value="all">جميع الفئات</option>
+                        <!-- تملأ الفئات ديناميكياً -->
+                    </select>
+                </div>
+                
+                <!-- الترتيب -->
+                <div class="filter-group">
+                    <label for="sortBy"><i class="fas fa-sort"></i> ترتيب حسب:</label>
+                    <select id="sortBy">
+                        <option value="default">الترتيب الافتراضي</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="rating">التقييم: من الأعلى للأقل</option>
+                        <option value="name">الاسم: أبجدي</option>
+                    </select>
+                </div>
+                
+                <!-- زر إعادة التعيين -->
+                <div class="filter-group">
+                    <button id="resetFilters" class="reset-btn">
+                        <i class="fas fa-redo"></i> إعادة التعيين
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- سلايدر المنتجات المميزة -->
+        <section class="featured-section">
+            <h2><i class="fas fa-star"></i> منتجات مميزة</h2>
+            <div class="swiper featured-swiper">
+                <div class="swiper-wrapper" id="featuredProducts">
+                    <!-- تظهر المنتجات المميزة هنا -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <!-- عرض جميع المنتجات -->
+        <section class="products-section">
+            <h2><i class="fas fa-boxes"></i> جميع المنتجات</h2>
+            
+            <div id="productsCount" class="products-count">
+                <span id="filteredCount">0</span> منتج معروض
+            </div>
+            
+            <div id="productsGrid" class="products-grid">
+                <!-- تظهر جميع المنتجات هنا -->
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>جاري تحميل المنتجات...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-store"></i> متجرنا الإلكتروني</h3>
+                    <p>نسعى لتقديم أفضل تجربة تسوق إلكتروني</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#" id="homeLink">الرئيسية</a></li>
+                        <li><a href="#" id="productsLink">المنتجات</a></li>
+                        <li><a href="#" id="cartLink">سلة التسوق</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> معلومات</h3>
+                    <p>هذا المشروع لأغراض تعليمية</p>
+                    <p>البيانات من DummyJSON API</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 متجرنا الإلكتروني. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Main JS -->
+    <script src="mine.js"></script>
+</body>
+</html>
